@@ -9,13 +9,11 @@ class ProductoController extends Controller
 {
     public function index()
     {
-        // Retorna todos los productos con código 200 (OK)
         return response()->json(Producto::all(), 200);
     }
 
     public function store(Request $request)
     {
-        // Crea el producto y retorna código 201 (Created)
         $producto = Producto::create($request->all());
         return response()->json($producto, 201);
     }
@@ -48,8 +46,6 @@ class ProductoController extends Controller
         }
 
         $producto->delete();
-        // Retorna código 204 (No Content) para una eliminación exitosa
         return response()->json(null, 204);
     }
-}
 }
